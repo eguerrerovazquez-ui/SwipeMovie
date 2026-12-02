@@ -38,10 +38,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/invitado"
-            android:textColor="@color/superficie_claro"
+            android:textColor="@color/texto"
             app:chipBackgroundColor="@color/superficie"
             app:shapeAppearanceOverlay="@style/FormaRedonda"
-            app:chipStrokeColor="@color/superficie_claro" />
+            app:chipStrokeColor="@color/borde" />
     </LinearLayout>
 
 
@@ -77,7 +77,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/me_gusta"
-                    android:textColor="@color/superficie_claro" />
+                    android:textColor="@color/texto" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -108,7 +108,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/descartadas"
-                    android:textColor="@color/superficie_claro" />
+                    android:textColor="@color/texto" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -138,7 +138,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/matches"
-                    android:textColor="@color/superficie_claro" />
+                    android:textColor="@color/texto" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
@@ -165,7 +165,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/accion"
                     android:textColor="@color/white"
-                    app:chipBackgroundColor="@color/primario_claro"
+                    app:chipBackgroundColor="@color/fondo_chip"
                     app:shapeAppearanceOverlay="@style/FormaRedonda"
                     app:chipStrokeWidth="1dp"
                     app:chipStrokeColor="@color/primario"/>
