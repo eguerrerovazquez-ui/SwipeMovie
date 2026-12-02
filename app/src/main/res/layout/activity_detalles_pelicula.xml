@@ -70,9 +70,9 @@
                     android:layout_marginTop="80dp">
 
                     <TextView
+                        android:id="@+id/txtTitulo"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="EL RESPLANDOR"
                         android:textSize="28sp"
                         android:textColor="@color/white"
                         android:fontFamily="sans-serif-condensed"
