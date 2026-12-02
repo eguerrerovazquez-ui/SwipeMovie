@@ -1,15 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--<resources>-->
+<!--    &lt;!&ndash; Paleta de PeliMatch (según el diseño) &ndash;&gt;-->
+<!--    <color name="fondo">#0D0E12</color>-->
+<!--    <color name="superficie">#181A20</color>-->
+<!--    <color name="primario">#E50914</color>-->
+<!--    <color name="primario_claro">#FF2E4C</color>-->
+<!--    <color name="acento">#F5C518</color>-->
+<!--    <color name="match">#2FD07A</color>-->
+
+<!--    &lt;!&ndash; Colores de apoyo &ndash;&gt;-->
+<!--    <color name="borde">#2A2D35</color>-->
+<!--    <color name="texto_secundario">#9A9DA6</color>-->
+<!--    <color name="genero_seleccionado">#2A0E12</color>-->
+<!--</resources>-->
+
 <resources>
-    <!-- Paleta de PeliMatch (según el diseño) -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="acento">#F5C518</color>
+    <color name="me_gusta">#2FD07A</color>
     <color name="fondo">#0D0E12</color>
     <color name="superficie">#181A20</color>
+    <color name="texto">#737280</color>
+    <color name="placeholder">#757575</color>
+    <color name="borde">#2E303C</color>
     <color name="primario">#E50914</color>
     <color name="primario_claro">#FF2E4C</color>
-    <color name="acento">#F5C518</color>
-    <color name="match">#2FD07A</color>
-
-    <!-- Colores de apoyo -->
-    <color name="borde">#2A2D35</color>
-    <color name="texto_secundario">#9A9DA6</color>
-    <color name="genero_seleccionado">#2A0E12</color>
+    <color name="fondo_chip">#2A0D10</color>
 </resources>
