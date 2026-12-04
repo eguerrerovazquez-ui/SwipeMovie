@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<!-- fondo de cada género: cambia según esté marcado o no -->
+<!-- Fondo de cada género: cambia según esté marcado o no -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- género marcado: borde rojo y fondo rojo oscuro -->
+    <!-- Género marcado: borde rojo y fondo rojo oscuro -->
     <item android:state_checked="true">
         <shape android:shape="rectangle">
-            <solid android:color="@color/genero_seleccionado" />
+            <solid android:color="@color/fondo_chip" />
             <stroke android:width="2dp" android:color="@color/primario" />
             <corners android:radius="14dp" />
         </shape>
