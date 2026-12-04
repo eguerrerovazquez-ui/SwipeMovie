@@ -10,5 +10,10 @@
         <item name="cornerSize">50%</item>
     </style>
 
+    <style name="BordeImagenItemCard">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20%</item>
+    </style>
+
     <style name="Theme.SwipeMovie" parent="Base.Theme.SwipeMovie" />
 </resources>

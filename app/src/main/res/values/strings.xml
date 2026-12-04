@@ -9,4 +9,9 @@
     <string name="accion">Acción</string>
     <string name="comedia">Comedia</string>
     <string name="ciencia_ficcion">Ciencia ficción</string>
+    <string name="matches_sala">Matches de la sala</string>
+    <string name="salir_sala">Salir de la sala</string>
+    <string name="perfil">Perfil</string>
+    <string name="descubrir">Descubrir</string>
+    <string name="sala">Sala</string>
 </resources>

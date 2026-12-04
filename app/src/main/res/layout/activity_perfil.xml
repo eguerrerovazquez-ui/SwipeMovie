@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:padding="18dp"
     android:orientation="vertical"
     android:background="@color/fondo"
     tools:context=".PerfilActivity">
@@ -19,6 +20,7 @@
             android:id="@+id/fotoPerfil"
             android:layout_width="120dp"
             android:layout_height="120dp"
+            android:layout_marginTop="50dp"
             android:padding="2dp"
             android:src="@drawable/perfil_avatar"
             android:scaleType="centerCrop"
@@ -29,6 +31,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:text="@string/nombre_usuario"
             android:textColor="@color/white"
             android:textSize="26sp"
@@ -37,10 +40,11 @@
         <com.google.android.material.chip.Chip
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginVertical="8dp"
             android:text="@string/invitado"
             android:textColor="@color/texto"
-            app:chipBackgroundColor="@color/superficie"
             app:shapeAppearanceOverlay="@style/FormaRedonda"
+            app:chipBackgroundColor="@color/superficie"
             app:chipStrokeColor="@color/borde" />
     </LinearLayout>
 
@@ -143,18 +147,19 @@
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/generos_votados"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+    
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/generos_votados"
-            android:textColor="@color/white"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+        android:paddingVertical="8dp">
 
             <com.google.android.material.chip.ChipGroup
                 android:layout_width="wrap_content"
@@ -168,8 +173,76 @@
                     app:chipBackgroundColor="@color/fondo_chip"
                     app:shapeAppearanceOverlay="@style/FormaRedonda"
                     app:chipStrokeWidth="1dp"
-                    app:chipStrokeColor="@color/primario"/>
+                    app:chipStrokeColor="@color/primario" />
 
             </com.google.android.material.chip.ChipGroup>
     </LinearLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/matches_sala"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+    
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingVertical="8dp"
+            android:clipToPadding="false"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_card"
+            tools:itemCount="1" />
+    </LinearLayout>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        app:cardBackgroundColor="@color/superficie"
+        app:strokeWidth="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Avisarme cuando haya match"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:button="@drawable/checkbox_custom"
+                app:buttonTint="@null" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:text="@string/salir_sala"
+        android:textColor="@color/primario_claro"
+        android:textSize="18sp"
+        app:strokeColor="@color/primario_claro"
+        app:cornerRadius="12dp" />
 </LinearLayout>
