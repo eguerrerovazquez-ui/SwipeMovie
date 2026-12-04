@@ -2,6 +2,7 @@ package com.example.swipemovie
 
 import android.os.Bundle
 import android.util.Log
+import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -23,13 +24,21 @@ class detalles_pelicula : AppCompatActivity() {
             insets
         }
 
-        val idPelicula = intent.getIntExtra("id", 2)
+        val idPelicula = intent.getIntExtra("id", 1137888)
 
         lifecycleScope.launch {
             try {
                 val pelicula = RetrofitClient.api.detalle(idPelicula)
+                val generos = pelicula.genres[0].name
+
                 findViewById<TextView>(R.id.txtTitulo).text = pelicula.title.uppercase()
                 findViewById<TextView>(R.id.txtSinopsis).text = pelicula.overview
+                findViewById<TextView>(R.id.rating).text = "⭐ " + String.format("%.1f", pelicula.nota)
+                findViewById<TextView>(R.id.txtGenero1).text = generos
+
+                val anio = pelicula.fechaEstreno?.take(4)
+                val duracion = pelicula.runtime?.takeIf { it > 0 }?.let { "${it / 60} h ${it % 60} min" }
+                findViewById<TextView>(R.id.txtInfo).text = listOfNotNull(anio, duracion).joinToString(" · ")
 
                 Glide.with(this@detalles_pelicula)
                     .load("https://image.tmdb.org/t/p/w1280${pelicula.backdropPath}")
