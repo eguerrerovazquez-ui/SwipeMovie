@@ -1,19 +1,186 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    android:background="@color/fondo"
+    android:fillViewport="true">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <!-- Coloco todos los elementos en vertical -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp"
+        android:focusableInTouchMode="true">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <!-- Pongo el icono de cine -->
+        <TextView
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_marginTop="40dp"
+            android:background="@color/primario"
+            android:gravity="center"
+            android:text="🎬"
+            android:textSize="35sp" />
+
+        <!-- Utilizo un layout horizontal para poner el titulo en dos colores -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PELI"
+                android:textColor="@color/white"
+                android:textSize="40sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-condensed" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MATCH"
+                android:textColor="@color/primario"
+                android:textSize="40sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-condensed" />
+
+        </LinearLayout>
+
+        <!-- Añado una pequeña descripcion de la aplicacion -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="Decidid juntos qué película ver.\nDeslizad, votad y haced match."
+            android:textColor="@color/texto"
+            android:textSize="16sp" />
+
+        <!-- Pongo el texto del codigo de la sala -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="Código de la sala"
+            android:textColor="@color/texto"
+            android:textStyle="bold" />
+
+        <!-- Creo un campo que solo admite 6 numeros -->
+        <EditText
+            android:id="@+id/etCodigo"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginTop="8dp"
+            android:background="@color/superficie"
+            android:hint="482913"
+            android:inputType="number"
+            android:maxLength="6"
+            android:gravity="center"
+            android:letterSpacing="0.3"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:textColorHint="@color/placeholder" />
+
+        <!-- Pongo el texto del apodo -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Tu apodo"
+            android:textColor="@color/texto"
+            android:textStyle="bold" />
+
+        <!-- Creo un campo para introducir el nombre del invitado -->
+        <EditText
+            android:id="@+id/etApodo"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="8dp"
+            android:background="@color/superficie"
+            android:hint="Ej. Ana"
+            android:inputType="textPersonName"
+            android:paddingStart="15dp"
+            android:paddingEnd="15dp"
+            android:textColor="@color/white"
+            android:textColorHint="@color/placeholder" />
+
+        <!-- Creo el boton para entrar como invitado -->
+        <Button
+            android:id="@+id/btnInvitado"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="20dp"
+            android:text="Entrar como invitado"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/primario"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <!-- Separo los dos botones -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:text="────────  o  ────────"
+            android:textColor="@color/texto" />
+
+        <!-- Creo el boton para crear una sala nueva -->
+        <Button
+            android:id="@+id/btnCrearSala"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Crear una sala nueva"
+            android:textColor="@color/acento"
+            android:backgroundTint="@color/superficie"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textSize="16sp" />
+
+        <!-- Dejo un espacio para separar el login -->
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:layout_weight="1" />
+
+        <!-- Coloco los textos del login uno al lado del otro -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="¿Tienes cuenta?"
+                android:layout_marginEnd="5dp"
+                android:textColor="@color/texto" />
+
+            <!-- Hago que este texto se pueda pulsar para abrir el login -->
+            <TextView
+                android:id="@+id/tvLogin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp"
+                android:text="Inicia sesión"
+                android:textColor="@color/acento"
+                android:textStyle="bold"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,35 +1,53 @@
-// Indica la carpeta (paquete) del proyecto donde está este archivo para poder encontrar la clase R
 package com.example.swipemovie
-// Importación de las herramientas básicas de Android necesarias para esta pantalla
+
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-// Definición de la pantalla Login (hereda de AppCompatActivity para comportarse como una ventana)
+import androidx.activity.enableEdgeToEdge
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+
 class Login : AppCompatActivity() {
-    // Metodo principal que se ejecuta automáticamente al abrirse esta pantalla
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Conecta este código Kotlin con su diseño visual (res/layout/login.xml)
-        setContentView(R.layout.login)
-        // Busca y guarda en variables las cajas de texto del XML usando sus IDs
+        enableEdgeToEdge()
+
+        // Cargo el diseño de la pantalla de login
+        setContentView(R.layout.login_layout)
+
+        // Ajusto la pantalla a las barras del movil
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.loginMain)) { v, insets ->
+            val barras = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(barras.left, barras.top, barras.right, barras.bottom)
+            insets
+        }
+
+        // Recojo el correo y la contraseña del XML
         val etEmail = findViewById<EditText>(R.id.etEmail)
         val etPassword = findViewById<EditText>(R.id.etPassword)
-        // Busca el botón "Entrar" y programa qué ocurre cuando el usuario lo pulsa
-        findViewById<Button>(R.id.btnEntrar).setOnClickListener {
-            // Comprueba si el correo o la contraseña están vacíos
+
+        // Recojo los botones
+        val btnEntrar = findViewById<Button>(R.id.btnEntrar)
+        val btnVolver = findViewById<Button>(R.id.btnVolver)
+
+        // Compruebo los datos al pulsar el boton entrar
+        btnEntrar.setOnClickListener {
+
             if (etEmail.text.isEmpty() || etPassword.text.isEmpty()) {
-                // Muestra un aviso flotante en la parte inferior de la pantalla
                 Toast.makeText(this, "Rellena los campos", Toast.LENGTH_SHORT).show()
+
             } else {
-                // Si ambos campos tienen texto, cierra esta pantalla y vuelve a la anterior
+                // De momento el inicio de sesion es de prueba
+                Toast.makeText(this, "Inicio de sesion de prueba", Toast.LENGTH_SHORT).show()
                 finish()
             }
         }
 
-        // Busca el botón "Volver" y programa que cierre esta pantalla al pulsarlo
-        findViewById<Button>(R.id.btnVolver).setOnClickListener {
+        // Cierro el login para volver a la pantalla anterior
+        btnVolver.setOnClickListener {
             finish()
         }
     }
