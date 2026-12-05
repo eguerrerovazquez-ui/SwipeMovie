@@ -19,5 +19,16 @@
         <item name="android:color">#2A0D10</item>
     </style>
 
+    <style name="Chip.Genero" parent="Widget.Material3.Chip.Assist">
+        <item name="android:checkable">true</item>
+        <item name="android:clickable">false</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="chipBackgroundColor">@color/chip_genero_fondo</item>
+        <item name="chipStrokeColor">@color/chip_genero_borde</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="shapeAppearanceOverlay">@style/FormaRedonda</item>
+    </style>
+
     <style name="Theme.SwipeMovie" parent="Base.Theme.SwipeMovie" />
 </resources>

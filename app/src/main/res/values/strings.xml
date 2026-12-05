@@ -1,17 +1,10 @@
 <resources>
     <string name="app_name">SwipeMovie</string>
-    <string name="nombre_usuario">Usuario</string>
-    <string name="invitado">Invitado • Sala 424 341</string>
+    <string name="invitado_sala">Invitado · Sala %1$s</string>
+    <string name="detalle_me_gusta">%1$s · %2$d/%3$d votos</string>
     <string name="me_gusta">Me gusta</string>
     <string name="descartadas">Descartadas</string>
-    <string name="matches">Matches</string>
     <string name="generos_votados">Tus géneros votados</string>
-    <string name="accion">Acción</string>
-    <string name="comedia">Comedia</string>
-    <string name="ciencia_ficcion">Ciencia ficción</string>
-    <string name="matches_sala">Matches de la sala</string>
+    <string name="me_gusta_sesion">Me gustas de esta sesión</string>
     <string name="salir_sala">Salir de la sala</string>
-    <string name="perfil">Perfil</string>
-    <string name="descubrir">Descubrir</string>
-    <string name="sala">Sala</string>
 </resources>

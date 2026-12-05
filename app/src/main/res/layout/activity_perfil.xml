@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".PerfilActivity">
+    android:fillViewport="true"
+    tools:context=".PerfilActivity" >
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -21,24 +22,26 @@
             android:orientation="vertical"
             android:gravity="center">
 
-            <com.google.android.material.imageview.ShapeableImageView
-                android:id="@+id/fotoPerfil"
+            <TextView
+                android:id="@+id/inicial"
                 android:layout_width="120dp"
                 android:layout_height="120dp"
                 android:layout_marginTop="50dp"
-                android:padding="2dp"
-                android:src="@drawable/perfil_avatar"
-                android:scaleType="centerCrop"
-                app:shapeAppearanceOverlay="@style/FormaRedonda"
-                app:strokeColor="@color/acento"
-                app:strokeWidth="4dp" />
+                android:layout_gravity="center_horizontal"
+                android:background="@drawable/bg_perfil"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                tools:text="A"
+                android:textColor="@color/white"
+                android:textSize="40sp"
+                android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/username"
+                android:id="@+id/apodo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="@string/nombre_usuario"
+                tools:text="Usuario"
                 android:textColor="@color/white"
                 android:textSize="26sp"
                 android:textStyle="bold" />
@@ -48,7 +51,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginVertical="8dp"
-                android:text="@string/invitado"
+                tools:text="Invitado • Sala 424 341"
                 android:textColor="@color/texto"
                 app:shapeAppearanceOverlay="@style/FormaRedonda"
                 app:chipBackgroundColor="@color/superficie"
@@ -59,6 +62,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginVertical="4dp"
             android:orientation="horizontal">
 
             <com.google.android.material.card.MaterialCardView
@@ -67,7 +71,7 @@
                 android:layout_weight="1"
                 android:layout_marginEnd="10dp"
                 app:cardBackgroundColor="@color/superficie"
-                app:contentPadding="14dp"
+                app:contentPadding="24dp"
                 app:strokeWidth="0dp">
 
                 <LinearLayout
@@ -80,7 +84,7 @@
                         android:id="@+id/totalMeGusta"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="12"
+                        tools:text="0"
                         android:textColor="@color/me_gusta"
                         android:textSize="26sp"
                         android:textStyle="bold" />
@@ -97,9 +101,8 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginEnd="10dp"
                 app:cardBackgroundColor="@color/superficie"
-                app:contentPadding="14dp"
+                app:contentPadding="24dp"
                 app:strokeWidth="0dp">
 
                 <LinearLayout
@@ -112,8 +115,8 @@
                         android:id="@+id/totalDescartadas"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="20"
-                        android:textColor="@color/primario"
+                        tools:text="0"
+                        android:textColor="@color/primario_claro"
                         android:textSize="26sp"
                         android:textStyle="bold" />
 
@@ -121,37 +124,6 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/descartadas"
-                        android:textColor="@color/texto" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                app:cardBackgroundColor="@color/superficie"
-                app:contentPadding="14dp"
-                app:strokeWidth="0dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:gravity="center">
-
-                    <TextView
-                        android:id="@+id/totalMatches"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="3"
-                        android:textColor="@color/acento"
-                        android:textSize="26sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/matches"
                         android:textColor="@color/texto" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -175,17 +147,6 @@
                     android:id="@+id/chipsGenerosVotados"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content">
-
-                    <com.google.android.material.chip.Chip
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/accion"
-                        android:textColor="@color/white"
-                        app:chipBackgroundColor="@color/fondo_chip"
-                        app:shapeAppearanceOverlay="@style/FormaRedonda"
-                        app:chipStrokeWidth="1dp"
-                        app:chipStrokeColor="@color/primario" />
-
                 </com.google.android.material.chip.ChipGroup>
         </LinearLayout>
 
@@ -193,7 +154,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="@string/matches_sala"
+            android:text="@string/me_gusta_sesion"
             android:textColor="@color/white"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -206,42 +167,7 @@
             android:clipToPadding="false"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/item_card"
-            tools:itemCount="1" />
-
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:layout_marginBottom="16dp"
-            app:cardBackgroundColor="@color/superficie"
-            app:strokeWidth="0dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Avisarme cuando haya match"
-                    android:textColor="@color/white"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-                <com.google.android.material.checkbox.MaterialCheckBox
-                    android:id="@+id/checkboxAvisoMatch"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:minWidth="0dp"
-                    android:minHeight="0dp"
-                    android:button="@drawable/checkbox_custom"
-                    app:buttonTint="@null" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            tools:itemCount="2" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/botonSalir"
@@ -255,4 +181,4 @@
             app:strokeColor="@color/primario_claro"
             app:cornerRadius="12dp" />
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>
