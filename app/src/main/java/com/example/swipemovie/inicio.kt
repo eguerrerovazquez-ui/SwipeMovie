@@ -11,14 +11,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
-class MainActivity : AppCompatActivity() {
+class inicio : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
         // Cargo el diseño de mi pantalla principal
-        setContentView(R.layout.activity_main)
+        setContentView(R.layout.inicio_layout)
 
         // Ajusto la pantalla para que no se tape con las barras del movil
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->

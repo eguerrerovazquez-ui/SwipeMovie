@@ -130,8 +130,8 @@
         <!-- Dejo un espacio para separar el login -->
         <Space
             android:layout_width="match_parent"
-            android:layout_height="32dp"
-            android:layout_weight="1" />
+            android:layout_height="3dp"
+            android:layout_weight="5" />
 
         <!-- Coloco los textos del login uno al lado del otro -->
         <LinearLayout
