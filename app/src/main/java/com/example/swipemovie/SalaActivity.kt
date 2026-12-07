@@ -65,6 +65,9 @@ class SalaActivity : AppCompatActivity() {
 
         // NUEVO: preparamos los géneros
         configurarGeneros()
+
+        // PASO 4: preparamos los botones de la pantalla
+        configurarBotones()
     }
 
     //relaciona cada CheckBox con su género y controla el máximo de 3
@@ -107,6 +110,36 @@ class SalaActivity : AppCompatActivity() {
                     // al desmarcar, lo quitamos de la lista
                     SalaRepository.generosVotados.remove(idGenero)
                 }
+            }
+        }
+    }
+
+    //acciones de los botones de la pantalla
+    private fun configurarBotones() {
+
+        // botón atrás: cerramos la sala y volvemos a la pantalla anterior
+        binding.botonAtras.setOnClickListener {
+            finish()
+        }
+
+        // listo, empieza a deslizar
+        binding.botonEmpezar.setOnClickListener {
+
+            // hay que elegir al menos un género para poder recomendar películas
+            if (SalaRepository.generosVotados.isEmpty()) {
+                Toast.makeText(
+                    this,
+                    "Elige al menos un género",
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else {
+                // TEMPORAL: cuando DescubrirActivity esté en develop, cambiar el Toast por esta línea:
+                // startActivity(DescubrirActivity.newIntent(this, codigoSala))
+                Toast.makeText(
+                    this,
+                    "Géneros votados: ${SalaRepository.generosVotados}",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
     }
