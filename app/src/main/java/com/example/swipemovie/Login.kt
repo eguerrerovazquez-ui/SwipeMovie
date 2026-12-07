@@ -42,6 +42,8 @@ class Login : AppCompatActivity() {
             } else {
                 // De momento el inicio de sesion es de prueba
                 Toast.makeText(this, "Inicio de sesion de prueba", Toast.LENGTH_SHORT).show()
+
+                // Vuelvo a la pantalla de inicio
                 finish()
             }
         }
