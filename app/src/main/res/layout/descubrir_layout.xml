@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/descubrirMain"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/fondo"
+    android:padding="16dp">
+
+    <!-- Pongo la cabecera de la aplicacion -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PELI"
+            android:textColor="@color/white"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MATCH"
+            android:textColor="@color/primario"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Muestro las peliculas que me gustan -->
+        <TextView
+            android:id="@+id/tvLikes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/me_gusta"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- Creo la tarjeta de la pelicula -->
+    <LinearLayout
+        android:id="@+id/tarjetaPelicula"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:background="@color/superficie"
+        android:clickable="true"
+        android:focusable="true">
+
+        <!-- Aqui ira la imagen de la pelicula -->
+        <ImageView
+            android:id="@+id/imgPelicula"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@color/fondo_chip"
+            android:src="@android:drawable/ic_menu_gallery"
+            android:scaleType="centerInside"
+            android:contentDescription="Poster de la pelicula" />
+
+        <!-- Pongo el titulo y la valoracion -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/tvTitulo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="La última función"
+                android:textColor="@color/white"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvNota"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="★ 7,8"
+                android:textColor="@color/acento"
+                android:textSize="18sp" />
+
+        </LinearLayout>
+
+        <!-- Muestro los datos de la pelicula -->
+        <TextView
+            android:id="@+id/tvDatos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="2024 · Thriller · 1 h 52 min"
+            android:textColor="@color/texto"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:text="ⓘ Toca la tarjeta para ver más información"
+            android:textColor="@color/acento"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+
+    <!-- Coloco los tres botones debajo de la pelicula -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <!-- Boton para descartar -->
+        <Button
+            android:id="@+id/btnDescartar"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:text="✕"
+            android:textSize="28sp"
+            android:textColor="@color/primario_claro"
+            android:backgroundTint="@color/superficie" />
+
+        <!-- Boton de informacion -->
+        <Button
+            android:id="@+id/btnInfo"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:text="i"
+            android:textAllCaps="false"
+            android:textSize="24sp"
+            android:textColor="@color/acento"
+            android:backgroundTint="@color/superficie" />
+
+        <!-- Boton de me gusta -->
+        <Button
+            android:id="@+id/btnMeGusta"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:text="♥"
+            android:textSize="28sp"
+            android:textColor="@color/me_gusta"
+            android:backgroundTint="@color/superficie" />
+
+    </LinearLayout>
+
+    <!-- Dejo preparado el menu inferior -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:orientation="horizontal"
+        android:background="@color/superficie">
+
+        <Button
+            android:id="@+id/btnSala"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="Sala"
+            android:textAllCaps="false"
+            android:textColor="@color/texto"
+            android:backgroundTint="@color/superficie" />
+
+        <Button
+            android:id="@+id/btnDescubrir"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="Descubrir"
+            android:textAllCaps="false"
+            android:textColor="@color/primario"
+            android:backgroundTint="@color/superficie" />
+
+        <Button
+            android:id="@+id/btnPerfil"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="Perfil"
+            android:textAllCaps="false"
+            android:textColor="@color/texto"
+            android:backgroundTint="@color/superficie" />
+
+    </LinearLayout>
+
+</LinearLayout>
