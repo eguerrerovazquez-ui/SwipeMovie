@@ -36,7 +36,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="PELI"
+                android:text="SWIPE"
                 android:textColor="@color/white"
                 android:textSize="40sp"
                 android:textStyle="bold"
@@ -45,23 +45,13 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="MATCH"
+                android:text="MOVIE"
                 android:textColor="@color/primario"
                 android:textSize="40sp"
                 android:textStyle="bold"
                 android:fontFamily="sans-serif-condensed" />
 
         </LinearLayout>
-
-        <!-- Añado una pequeña descripcion de la aplicacion -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:gravity="center"
-            android:text="Decidid juntos qué película ver.\nDeslizad, votad y haced match."
-            android:textColor="@color/texto"
-            android:textSize="16sp" />
 
         <!-- Pongo el texto del codigo de la sala -->
         <TextView
@@ -124,15 +114,6 @@
             android:textAllCaps="false"
             android:textStyle="bold"
             android:textSize="16sp" />
-
-        <!-- Separo los dos botones -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="16dp"
-            android:text="────────  o  ────────"
-            android:textColor="@color/texto" />
 
         <!-- Creo el boton para crear una sala nueva -->
         <Button

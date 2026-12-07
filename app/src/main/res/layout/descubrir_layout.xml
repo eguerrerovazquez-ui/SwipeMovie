@@ -18,7 +18,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="PELI"
+            android:text="Swipe"
             android:textColor="@color/white"
             android:textSize="26sp"
             android:textStyle="bold" />
@@ -26,7 +26,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="MATCH"
+            android:text="Movie"
             android:textColor="@color/primario"
             android:textSize="26sp"
             android:textStyle="bold" />
@@ -86,14 +86,6 @@
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/tvNota"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="★ 7,8"
-                android:textColor="@color/acento"
-                android:textSize="18sp" />
-
         </LinearLayout>
 
         <!-- Muestro los datos de la pelicula -->
@@ -107,13 +99,6 @@
             android:textColor="@color/texto"
             android:textSize="14sp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="12dp"
-            android:text="ⓘ Toca la tarjeta para ver más información"
-            android:textColor="@color/acento"
-            android:textSize="13sp" />
 
     </LinearLayout>
 

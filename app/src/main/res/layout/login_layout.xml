@@ -25,7 +25,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="PELI"
+                android:text="SWIPE"
                 android:textSize="40sp"
                 android:textStyle="bold"
                 android:fontFamily="sans-serif-condensed"
@@ -34,7 +34,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="MATCH"
+                android:text="MOVIE"
                 android:textSize="40sp"
                 android:textStyle="bold"
                 android:fontFamily="sans-serif-condensed"
@@ -51,15 +51,6 @@
             android:textColor="@color/white"
             android:textSize="28sp"
             android:textStyle="bold" />
-
-        <!-- Indico al usuario lo que tiene que hacer -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="Introduce tus datos para entrar"
-            android:textColor="@color/texto"
-            android:textSize="16sp" />
 
         <!-- Pongo el texto del correo -->
         <TextView
