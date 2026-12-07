@@ -3,6 +3,7 @@ package com.example.swipemovie
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.CountDownTimer
 import android.widget.CheckBox
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -17,6 +18,9 @@ class SalaActivity : AppCompatActivity() {
 
         // clave para pasar el código de sala
         private const val EXTRA_CODIGO_SALA = "codigo_sala"
+
+        // PASO 6: segundos que dura la votación
+        private const val TIEMPO_VOTACION = 30
 
         // prepara el intent para abrir la pantalla con el codigo de sala
         fun newIntent(context: Context, codigoSala: String): Intent {
@@ -34,6 +38,9 @@ class SalaActivity : AppCompatActivity() {
 
     // cada CheckBox con el id de su género en TMDB
     private lateinit var generos: Map<CheckBox, Int>
+
+    // PASO 6: cuenta atrás de la votación (null hasta que empieza)
+    private var temporizador: CountDownTimer? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -63,11 +70,20 @@ class SalaActivity : AppCompatActivity() {
         // mostramos el código separado en grupos de 3: "482913" -> "482 913"
         binding.textCodigoSala.text = codigoSala.chunked(3).joinToString(" ")
 
-        // NUEVO: preparamos los géneros
+        // preparamos los géneros
         configurarGeneros()
 
-        // PASO 4: preparamos los botones de la pantalla
+        // preparamos los botones de la pantalla
         configurarBotones()
+
+        // empezamos la cuenta atrás
+        iniciarTemporizador()
+    }
+
+    // PASO 6: al cerrar la pantalla paramos el temporizador para que no siga funcionando
+    override fun onDestroy() {
+        super.onDestroy()
+        temporizador?.cancel()
     }
 
     //relaciona cada CheckBox con su género y controla el máximo de 3
@@ -114,7 +130,7 @@ class SalaActivity : AppCompatActivity() {
         }
     }
 
-    //acciones de los botones de la pantalla
+    // acciones de los botones de la pantalla
     private fun configurarBotones() {
 
         // botón atrás: cerramos la sala y volvemos a la pantalla anterior
@@ -122,7 +138,7 @@ class SalaActivity : AppCompatActivity() {
             finish()
         }
 
-        // listo, empieza a deslizar
+        // botón "¡Listo! Empezar a deslizar"
         binding.botonEmpezar.setOnClickListener {
 
             // hay que elegir al menos un género para poder recomendar películas
@@ -142,5 +158,49 @@ class SalaActivity : AppCompatActivity() {
                 ).show()
             }
         }
+    }
+
+    // cuenta atrás de la votación
+    private fun iniciarTemporizador() {
+
+        // la barra va de 0 a 30 (un punto por segundo)
+        binding.barraTiempo.max = TIEMPO_VOTACION
+        mostrarTiempo(TIEMPO_VOTACION)
+
+        // duración total en milisegundos y aviso cada segundo (1000 ms)
+        temporizador = object : CountDownTimer(TIEMPO_VOTACION * 1000L, 1000L) {
+
+            // se ejecuta cada segundo con el tiempo que queda
+            override fun onTick(millisRestantes: Long) {
+                // redondeamos hacia arriba para que empiece en 30 y no en 29
+                val segundos = ((millisRestantes + 999) / 1000).toInt()
+                mostrarTiempo(segundos)
+            }
+
+            // se ejecuta cuando llega a 0
+            override fun onFinish() {
+                mostrarTiempo(0)
+                terminarVotacion()
+            }
+        }.start()
+    }
+
+    // actualiza el texto "0:18" y la barra amarilla
+    private fun mostrarTiempo(segundos: Int) {
+        binding.textTiempo.text = String.format("%d:%02d", segundos / 60, segundos % 60)
+        binding.barraTiempo.progress = segundos
+    }
+
+    // cuando se acaba el tiempo ya no se pueden cambiar los géneros
+    private fun terminarVotacion() {
+        for (check in generos.keys) {
+            check.isEnabled = false
+        }
+
+        Toast.makeText(
+            this,
+            "Se acabó el tiempo de votar",
+            Toast.LENGTH_SHORT
+        ).show()
     }
 }
