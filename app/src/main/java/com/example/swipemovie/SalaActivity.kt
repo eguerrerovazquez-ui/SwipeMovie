@@ -1,20 +1,113 @@
 package com.example.swipemovie
 
+import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.widget.CheckBox
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.swipemovie.databinding.ActivitySalaBinding
 
 class SalaActivity : AppCompatActivity() {
+
+    companion object {
+
+        // clave para pasar el código de sala
+        private const val EXTRA_CODIGO_SALA = "codigo_sala"
+
+        // prepara el intent para abrir la pantalla con el codigo de sala
+        fun newIntent(context: Context, codigoSala: String): Intent {
+            val intent = Intent(context, SalaActivity::class.java)
+            intent.putExtra(EXTRA_CODIGO_SALA, codigoSala)
+            return intent
+        }
+    }
+
+    // acceso a todas las vistas del XML activity_sala
+    private lateinit var binding: ActivitySalaBinding
+
+    // código de la sala que nos llega desde la pantalla anterior
+    private lateinit var codigoSala: String
+
+    // cada CheckBox con el id de su género en TMDB
+    private lateinit var generos: Map<CheckBox, Int>
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_sala)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+
+        // cargamos la pantalla con View Binding
+        binding = ActivitySalaBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        // adaptamos la pantalla a las barras del móvil, manteniendo los 20dp de margen
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            val margen = (20 * resources.displayMetrics.density).toInt()
+
+            v.setPadding(
+                systemBars.left + margen,
+                systemBars.top + margen,
+                systemBars.right + margen,
+                systemBars.bottom + margen
+            )
             insets
+        }
+
+        // recuperamos el código de sala del Intent (si no llega, la app falla y se ve el error)
+        codigoSala = requireNotNull(intent.getStringExtra(EXTRA_CODIGO_SALA))
+
+        // mostramos el código separado en grupos de 3: "482913" -> "482 913"
+        binding.textCodigoSala.text = codigoSala.chunked(3).joinToString(" ")
+
+        // NUEVO: preparamos los géneros
+        configurarGeneros()
+    }
+
+    //relaciona cada CheckBox con su género y controla el máximo de 3
+    private fun configurarGeneros() {
+
+        // ids oficiales de los géneros en TMDB
+        generos = mapOf(
+            binding.checkAccion to 28,
+            binding.checkComedia to 35,
+            binding.checkTerror to 27,
+            binding.checkCienciaFiccion to 878,
+            binding.checkDrama to 18,
+            binding.checkAnimacion to 16,
+            binding.checkRomance to 10749,
+            binding.checkThriller to 53
+        )
+
+        // recorremos los 8 géneros
+        for ((check, idGenero) in generos) {
+
+            // si ya estaba votado (por ejemplo, al volver desde el menú), lo dejamos marcado
+            check.isChecked = SalaRepository.generosVotados.contains(idGenero)
+
+            // al marcar o desmarcar un género
+            check.setOnCheckedChangeListener { boton, marcado ->
+
+                if (marcado) {
+                    // si ya hay 3 votados, no dejamos marcar otro
+                    if (SalaRepository.generosVotados.size >= SalaRepository.MAX_GENEROS) {
+                        boton.isChecked = false
+                        Toast.makeText(
+                            this,
+                            "Solo puedes elegir ${SalaRepository.MAX_GENEROS} géneros",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    } else {
+                        SalaRepository.generosVotados.add(idGenero)
+                    }
+                } else {
+                    // al desmarcar, lo quitamos de la lista
+                    SalaRepository.generosVotados.remove(idGenero)
+                }
+            }
         }
     }
 }
