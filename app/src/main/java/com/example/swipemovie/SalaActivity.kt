@@ -19,17 +19,13 @@ class SalaActivity : AppCompatActivity() {
         // clave para pasar el código de sala
         private const val EXTRA_CODIGO_SALA = "codigo_sala"
 
-        // clave para pasar el apodo del usuario
-        private const val EXTRA_APODO = "apodo"
-
         // segundos que dura la votación
         private const val TIEMPO_VOTACION = 30
 
-        // prepara el intent para abrir la pantalla con el codigo de sala y el apodo
-        fun newIntent(context: Context, codigoSala: String, apodo: String): Intent {
+        // prepara el intent para abrir la pantalla con el codigo de sala
+        fun newIntent(context: Context, codigoSala: String): Intent {
             val intent = Intent(context, SalaActivity::class.java)
             intent.putExtra(EXTRA_CODIGO_SALA, codigoSala)
-            intent.putExtra(EXTRA_APODO, apodo)
             return intent
         }
     }
@@ -40,9 +36,6 @@ class SalaActivity : AppCompatActivity() {
     // código de la sala que nos llega desde la pantalla anterior
     private lateinit var codigoSala: String
 
-    // apodo del usuario que nos llega desde la pantalla anterior
-    private lateinit var apodo: String
-
     // cada CheckBox con el id de su género en TMDB
     private lateinit var generos: Map<CheckBox, Int>
 
@@ -52,6 +45,9 @@ class SalaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        // cuando Sesion esté en develop: recuperamos código y apodo guardados
+        // Sesion.cargar(this)
 
         // cargamos la pantalla con View Binding
         binding = ActivitySalaBinding.inflate(layoutInflater)
@@ -73,9 +69,6 @@ class SalaActivity : AppCompatActivity() {
 
         // recuperamos el código de sala del Intent (si no llega, la app falla y se ve el error)
         codigoSala = requireNotNull(intent.getStringExtra(EXTRA_CODIGO_SALA))
-
-        // recuperamos el apodo del Intent (si no llega, la app falla y se ve el error)
-        apodo = requireNotNull(intent.getStringExtra(EXTRA_APODO))
 
         // mostramos el código separado en grupos de 3: "482913" -> "482 913"
         binding.textCodigoSala.text = codigoSala.chunked(3).joinToString(" ")
@@ -159,14 +152,13 @@ class SalaActivity : AppCompatActivity() {
                     Toast.LENGTH_SHORT
                 ).show()
             } else {
-                // copiamos los géneros votados en un ArrayList para poder enviarlos en el Intent
-                val generosElegidos = ArrayList(SalaRepository.generosVotados)
-
-                // cuando DescubrirActivity esté en develop, cambiar el Toast por esta línea:
-                // startActivity(DescubrirActivity.newIntent(this, codigoSala, apodo, generosElegidos))
+                // los géneros ya están guardados en SalaRepository: Descubrir los lee de ahí
+                // cuando DescubrirActivity esté en develop, cambiar el Toast por estas dos líneas:
+                // temporizador?.cancel()
+                // startActivity(DescubrirActivity.newIntent(this, codigoSala))
                 Toast.makeText(
                     this,
-                    "$apodo enviaría los géneros: $generosElegidos",
+                    "Géneros guardados: ${SalaRepository.generosVotados}",
                     Toast.LENGTH_SHORT
                 ).show()
             }
