@@ -46,8 +46,9 @@ class SalaActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        // cuando Sesion esté en develop: recuperamos código y apodo guardados
-        // Sesion.cargar(this)
+        // recuperamos el código y el apodo guardados por Inicio
+        // (por si Android ha cerrado la app en segundo plano)
+        Sesion.cargar(this)
 
         // cargamos la pantalla con View Binding
         binding = ActivitySalaBinding.inflate(layoutInflater)
@@ -136,7 +137,7 @@ class SalaActivity : AppCompatActivity() {
     // acciones de los botones de la pantalla
     private fun configurarBotones() {
 
-        // botón atrás: cerramos la sala y volvemos a la pantalla anterior
+        // botón atrás: cerramos la sala y volvemos a Inicio
         binding.botonAtras.setOnClickListener {
             finish()
         }
