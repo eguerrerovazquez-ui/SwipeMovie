@@ -19,13 +19,17 @@ class SalaActivity : AppCompatActivity() {
         // clave para pasar el código de sala
         private const val EXTRA_CODIGO_SALA = "codigo_sala"
 
-        // PASO 6: segundos que dura la votación
+        // clave para pasar el apodo del usuario
+        private const val EXTRA_APODO = "apodo"
+
+        // segundos que dura la votación
         private const val TIEMPO_VOTACION = 30
 
-        // prepara el intent para abrir la pantalla con el codigo de sala
-        fun newIntent(context: Context, codigoSala: String): Intent {
+        // prepara el intent para abrir la pantalla con el codigo de sala y el apodo
+        fun newIntent(context: Context, codigoSala: String, apodo: String): Intent {
             val intent = Intent(context, SalaActivity::class.java)
             intent.putExtra(EXTRA_CODIGO_SALA, codigoSala)
+            intent.putExtra(EXTRA_APODO, apodo)
             return intent
         }
     }
@@ -36,10 +40,13 @@ class SalaActivity : AppCompatActivity() {
     // código de la sala que nos llega desde la pantalla anterior
     private lateinit var codigoSala: String
 
+    // apodo del usuario que nos llega desde la pantalla anterior
+    private lateinit var apodo: String
+
     // cada CheckBox con el id de su género en TMDB
     private lateinit var generos: Map<CheckBox, Int>
 
-    // PASO 6: cuenta atrás de la votación (null hasta que empieza)
+    // cuenta atrás de la votación (null hasta que empieza)
     private var temporizador: CountDownTimer? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -67,6 +74,9 @@ class SalaActivity : AppCompatActivity() {
         // recuperamos el código de sala del Intent (si no llega, la app falla y se ve el error)
         codigoSala = requireNotNull(intent.getStringExtra(EXTRA_CODIGO_SALA))
 
+        // recuperamos el apodo del Intent (si no llega, la app falla y se ve el error)
+        apodo = requireNotNull(intent.getStringExtra(EXTRA_APODO))
+
         // mostramos el código separado en grupos de 3: "482913" -> "482 913"
         binding.textCodigoSala.text = codigoSala.chunked(3).joinToString(" ")
 
@@ -80,13 +90,13 @@ class SalaActivity : AppCompatActivity() {
         iniciarTemporizador()
     }
 
-    // PASO 6: al cerrar la pantalla paramos el temporizador para que no siga funcionando
+    // al cerrar la pantalla paramos el temporizador para que no siga funcionando
     override fun onDestroy() {
         super.onDestroy()
         temporizador?.cancel()
     }
 
-    //relaciona cada CheckBox con su género y controla el máximo de 3
+    // relaciona cada CheckBox con su género y controla el máximo de 3
     private fun configurarGeneros() {
 
         // ids oficiales de los géneros en TMDB
@@ -149,11 +159,14 @@ class SalaActivity : AppCompatActivity() {
                     Toast.LENGTH_SHORT
                 ).show()
             } else {
-                // TEMPORAL: cuando DescubrirActivity esté en develop, cambiar el Toast por esta línea:
-                // startActivity(DescubrirActivity.newIntent(this, codigoSala))
+                // copiamos los géneros votados en un ArrayList para poder enviarlos en el Intent
+                val generosElegidos = ArrayList(SalaRepository.generosVotados)
+
+                // cuando DescubrirActivity esté en develop, cambiar el Toast por esta línea:
+                // startActivity(DescubrirActivity.newIntent(this, codigoSala, apodo, generosElegidos))
                 Toast.makeText(
                     this,
-                    "Géneros votados: ${SalaRepository.generosVotados}",
+                    "$apodo enviaría los géneros: $generosElegidos",
                     Toast.LENGTH_SHORT
                 ).show()
             }
