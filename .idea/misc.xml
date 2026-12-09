@@ -3,6 +3,7 @@
 <<<<<<< HEAD
   <component name="ExternalStorageConfigurationManager" enabled="true" />
   <component name="ProjectRootManager" version="2" languageLevel="JDK_25" default="true" project-jdk-name="jbr-25" project-jdk-type="JavaSDK" />
+<<<<<<< HEAD
   <component name="VisualizationToolProject">
     <option name="state">
       <ProjectState>
@@ -2392,4 +2393,6 @@
 >>>>>>> parent of 110e12d (Merge branch 'feat/ana' into Develop)
     </option>
   </component>
+=======
+>>>>>>> parent of 7140523 (Merge branch 'feat/david' into Develop)
 </project>
