@@ -1,7 +1,5 @@
 package com.example.swipemovie
 
-import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.widget.CheckBox
@@ -16,28 +14,18 @@ class SalaActivity : AppCompatActivity() {
 
     companion object {
 
-        // clave para pasar el código de sala
-        private const val EXTRA_CODIGO_SALA = "codigo_sala"
-
         // segundos que dura la votación
         private const val TIEMPO_VOTACION = 30
-
-        // prepara el intent para abrir la pantalla con el codigo de sala
-        fun newIntent(context: Context, codigoSala: String): Intent {
-            val intent = Intent(context, SalaActivity::class.java)
-            intent.putExtra(EXTRA_CODIGO_SALA, codigoSala)
-            return intent
-        }
     }
 
     // acceso a todas las vistas del XML activity_sala
     private lateinit var binding: ActivitySalaBinding
 
-    // código de la sala que nos llega desde la pantalla anterior
-    private lateinit var codigoSala: String
-
     // cada CheckBox con el id de su género en TMDB
     private lateinit var generos: Map<CheckBox, Int>
+
+    // géneros que el usuario va marcando (se guardan en SalaRepository al pulsar "Listo")
+    private val generosSeleccionados = mutableListOf<Int>()
 
     // cuenta atrás de la votación (null hasta que empieza)
     private var temporizador: CountDownTimer? = null
@@ -68,11 +56,18 @@ class SalaActivity : AppCompatActivity() {
             insets
         }
 
-        // recuperamos el código de sala del Intent (si no llega, la app falla y se ve el error)
-        codigoSala = requireNotNull(intent.getStringExtra(EXTRA_CODIGO_SALA))
+        // si no hay código de sala no podemos seguir: volvemos a Inicio
+        if (Sesion.codigoSala.isEmpty()) {
+            Toast.makeText(this, "No hay código de sala", Toast.LENGTH_SHORT).show()
+            finish()
+            return
+        }
 
-        // mostramos el código separado en grupos de 3: "482913" -> "482 913"
-        binding.textCodigoSala.text = codigoSala.chunked(3).joinToString(" ")
+        // mostramos el código guardado en Sesion separado en grupos de 3: "482913" -> "482 913"
+        binding.textCodigoSala.text = Sesion.codigoSala.chunked(3).joinToString(" ")
+
+        // si ya había géneros votados (por ejemplo, al volver atrás desde Descubrir), los recuperamos
+        generosSeleccionados.addAll(SalaRepository.generosVotados)
 
         // preparamos los géneros
         configurarGeneros()
@@ -108,15 +103,15 @@ class SalaActivity : AppCompatActivity() {
         // recorremos los 8 géneros
         for ((check, idGenero) in generos) {
 
-            // si ya estaba votado (por ejemplo, al volver desde el menú), lo dejamos marcado
-            check.isChecked = SalaRepository.generosVotados.contains(idGenero)
+            // si ya estaba seleccionado, lo dejamos marcado
+            check.isChecked = generosSeleccionados.contains(idGenero)
 
             // al marcar o desmarcar un género
             check.setOnCheckedChangeListener { boton, marcado ->
 
                 if (marcado) {
-                    // si ya hay 3 votados, no dejamos marcar otro
-                    if (SalaRepository.generosVotados.size >= SalaRepository.MAX_GENEROS) {
+                    // si ya hay 3 seleccionados, no dejamos marcar otro
+                    if (generosSeleccionados.size >= SalaRepository.MAX_GENEROS) {
                         boton.isChecked = false
                         Toast.makeText(
                             this,
@@ -124,11 +119,11 @@ class SalaActivity : AppCompatActivity() {
                             Toast.LENGTH_SHORT
                         ).show()
                     } else {
-                        SalaRepository.generosVotados.add(idGenero)
+                        generosSeleccionados.add(idGenero)
                     }
                 } else {
                     // al desmarcar, lo quitamos de la lista
-                    SalaRepository.generosVotados.remove(idGenero)
+                    generosSeleccionados.remove(idGenero)
                 }
             }
         }
@@ -146,17 +141,19 @@ class SalaActivity : AppCompatActivity() {
         binding.botonEmpezar.setOnClickListener {
 
             // hay que elegir al menos un género para poder recomendar películas
-            if (SalaRepository.generosVotados.isEmpty()) {
+            if (generosSeleccionados.isEmpty()) {
                 Toast.makeText(
                     this,
                     "Elige al menos un género",
                     Toast.LENGTH_SHORT
                 ).show()
             } else {
-                // los géneros ya están guardados en SalaRepository: Descubrir los lee de ahí
+                // depositamos los géneros en SalaRepository: Descubrir los lee de ahí
+                SalaRepository.guardarGeneros(generosSeleccionados)
+
                 // cuando DescubrirActivity esté en develop, cambiar el Toast por estas dos líneas:
                 // temporizador?.cancel()
-                // startActivity(DescubrirActivity.newIntent(this, codigoSala))
+                // startActivity(Intent(this, DescubrirActivity::class.java))
                 Toast.makeText(
                     this,
                     "Géneros guardados: ${SalaRepository.generosVotados}",
