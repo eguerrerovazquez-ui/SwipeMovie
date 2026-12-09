@@ -29,7 +29,7 @@
         </activity>
 <<<<<<< HEAD
         <activity
-            android:name=".PerfilActivity"
+            android:name=".SalaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 =======
