@@ -1,11 +1,20 @@
 package com.example.swipemovie
 
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.widget.CheckBox
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.swipemovie.databinding.ActivitySalaBinding
@@ -16,6 +25,13 @@ class SalaActivity : AppCompatActivity() {
 
         // segundos que dura la votación
         private const val TIEMPO_VOTACION = 30
+
+        // notificación: segundos que quedan cuando avisamos
+        private const val SEGUNDOS_AVISO = 10
+
+        // notificación: id del canal y de la notificación
+        private const val CANAL_VOTACION = "canal_votacion"
+        private const val ID_AVISO_TIEMPO = 1
     }
 
     // acceso a todas las vistas del XML activity_sala
@@ -29,6 +45,22 @@ class SalaActivity : AppCompatActivity() {
 
     // cuenta atrás de la votación (null hasta que empieza)
     private var temporizador: CountDownTimer? = null
+
+    // notificación: para no enviar el aviso más de una vez
+    private var avisoEnviado = false
+
+    // notificación: pide el permiso y recibe la respuesta del usuario
+    private val pedirPermiso = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { concedido ->
+        if (!concedido) {
+            Toast.makeText(
+                this,
+                "Sin permiso no te avisaremos cuando se acabe el tiempo",
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -68,6 +100,10 @@ class SalaActivity : AppCompatActivity() {
 
         // si ya había géneros votados (por ejemplo, al volver atrás desde Descubrir), los recuperamos
         generosSeleccionados.addAll(SalaRepository.generosVotados)
+
+        // notificación: preparamos el canal y pedimos el permiso
+        crearCanalNotificaciones()
+        pedirPermisoNotificaciones()
 
         // preparamos los géneros
         configurarGeneros()
@@ -178,6 +214,12 @@ class SalaActivity : AppCompatActivity() {
                 // redondeamos hacia arriba para que empiece en 30 y no en 29
                 val segundos = ((millisRestantes + 999) / 1000).toInt()
                 mostrarTiempo(segundos)
+
+                // notificación: cuando quedan 10 segundos avisamos (solo una vez)
+                if (segundos <= SEGUNDOS_AVISO && !avisoEnviado) {
+                    avisoEnviado = true
+                    enviarAvisoTiempo()
+                }
             }
 
             // se ejecuta cuando llega a 0
@@ -205,5 +247,52 @@ class SalaActivity : AppCompatActivity() {
             "Se acabó el tiempo de votar",
             Toast.LENGTH_SHORT
         ).show()
+    }
+
+    // notificación: crea el canal (obligatorio desde Android 8)
+    private fun crearCanalNotificaciones() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val canal = NotificationChannel(
+                CANAL_VOTACION,
+                "Votación de la sala",
+                NotificationManager.IMPORTANCE_HIGH
+            )
+            canal.description = "Avisa cuando se acaba el tiempo para elegir géneros"
+
+            val gestor = getSystemService(NotificationManager::class.java)
+            gestor.createNotificationChannel(canal)
+        }
+    }
+
+    // notificación: pide el permiso si hace falta (solo desde Android 13)
+    private fun pedirPermisoNotificaciones() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            pedirPermiso.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
+    // notificación: avisa de que se acaba el tiempo
+    private fun enviarAvisoTiempo() {
+
+        // si no tenemos permiso, no enviamos nada
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
+
+        val aviso = NotificationCompat.Builder(this, CANAL_VOTACION)
+            .setSmallIcon(android.R.drawable.ic_popup_reminder)
+            .setContentTitle("¡Se acaba el tiempo!")
+            .setContentText("Quedan $SEGUNDOS_AVISO segundos para elegir los géneros")
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setAutoCancel(true)
+            .build()
+
+        NotificationManagerCompat.from(this).notify(ID_AVISO_TIEMPO, aviso)
     }
 }
