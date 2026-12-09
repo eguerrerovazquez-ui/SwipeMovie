@@ -138,17 +138,22 @@
             android:textSize="18sp"
             android:textStyle="bold" />
 
-        <LinearLayout
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipsGenerosVotados"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="8dp">
+            </com.google.android.material.chip.ChipGroup>
+
+        <TextView
+            android:id="@+id/textoSinGeneros"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingVertical="8dp">
-
-                <com.google.android.material.chip.ChipGroup
-                    android:id="@+id/chipsGenerosVotados"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content">
-                </com.google.android.material.chip.ChipGroup>
-        </LinearLayout>
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="14dp"
+            android:text="@string/sin_genero_votado"
+            android:textColor="@color/texto"
+            android:visibility="gone" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -160,6 +165,7 @@
             android:textStyle="bold" />
 
         <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listaPelis"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingVertical="8dp"
@@ -168,6 +174,16 @@
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/item_card"
             tools:itemCount="2" />
+
+        <TextView
+            android:id="@+id/textoSinMeGusta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            android:text="@string/sin_me_gusta"
+            android:textColor="@color/texto"
+            android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/botonSalir"

@@ -1,10 +1,11 @@
 <resources>
     <string name="app_name">SwipeMovie</string>
-    <string name="invitado_sala">Invitado · Sala %1$s</string>
-    <string name="detalle_me_gusta">%1$s · %2$d/%3$d votos</string>
+    <string name="invitado_sala">Invitado • Sala %1$s</string>
     <string name="me_gusta">Me gusta</string>
     <string name="descartadas">Descartadas</string>
     <string name="generos_votados">Tus géneros votados</string>
     <string name="me_gusta_sesion">Me gustas de esta sesión</string>
     <string name="salir_sala">Salir de la sala</string>
+    <string name="sin_me_gusta">No le diste me gusta a ninguna película.</string>
+    <string name="sin_genero_votado">No votaste ningún género.</string>
 </resources>
