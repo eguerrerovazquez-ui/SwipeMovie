@@ -12,13 +12,17 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import kotlinx.coroutines.launch
+import com.example.swipemovie.databinding.ActivityDetallesPeliculaBinding
+import com.example.swipemovie.databinding.ObjetoActorBinding
 
 class detalles_pelicula : AppCompatActivity() {
+    private lateinit var binding: ActivityDetallesPeliculaBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_detalles_pelicula)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+        binding = ActivityDetallesPeliculaBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
@@ -31,37 +35,36 @@ class detalles_pelicula : AppCompatActivity() {
                 val pelicula = RetrofitClient.api.detalle(idPelicula)
                 val generos = pelicula.genres[0].name
 
-                findViewById<TextView>(R.id.txtTitulo).text = pelicula.title.uppercase()
-                findViewById<TextView>(R.id.txtSinopsis).text = pelicula.overview
-                findViewById<TextView>(R.id.rating).text = "⭐ " + String.format("%.1f", pelicula.nota)
-                findViewById<TextView>(R.id.txtGenero1).text = generos
+                binding.txtTitulo.text = pelicula.title.uppercase()
+                binding.txtSinopsis.text = pelicula.overview
+                binding.rating.text = "⭐ " + String.format("%.1f", pelicula.nota)
+                binding.txtGenero1.text = generos
 
                 val anio = pelicula.fechaEstreno?.take(4)
                 val duracion = pelicula.runtime?.takeIf { it > 0 }?.let { "${it / 60} h ${it % 60} min" }
-                findViewById<TextView>(R.id.txtInfo).text = listOfNotNull(anio, duracion).joinToString(" · ")
+                binding.txtInfo.text = listOfNotNull(anio, duracion).joinToString(" · ")
 
                 Glide.with(this@detalles_pelicula)
                     .load("https://image.tmdb.org/t/p/w1280${pelicula.backdropPath}")
-                    .into(findViewById(R.id.imgFondo))
+                    .into(binding.imgFondo)
 
                 Glide.with(this@detalles_pelicula)
                     .load("https://image.tmdb.org/t/p/w500${pelicula.posterPath}")
-                    .into(findViewById(R.id.imgPoster))
+                    .into(binding.imgPoster)
 
-                val contenedor = findViewById<LinearLayout>(R.id.contenedorElenco)
-                contenedor.removeAllViews()
+                binding.contenedorElenco.removeAllViews()
 
                 pelicula.credits?.cast?.take(15)?.forEach { actor ->
-                    val item = layoutInflater.inflate(R.layout.objeto_actor, contenedor, false)
+                    val item = ObjetoActorBinding.inflate(layoutInflater, binding.contenedorElenco, false)
 
-                    item.findViewById<TextView>(R.id.txtNombreActor).text = actor.name
-                    item.findViewById<TextView>(R.id.txtPersonaje).text = actor.character
+                    item.txtNombreActor.text = actor.name
+                    item.txtPersonaje.text = actor.character
 
                     Glide.with(this@detalles_pelicula)
                         .load("https://image.tmdb.org/t/p/w185${actor.fotoPath}")
-                        .into(item.findViewById(R.id.imgActor))
+                        .into(item.imgActor)
 
-                    contenedor.addView(item)
+                    binding.contenedorElenco.addView(item.root)
                 }
 
             } catch (e: Exception) {
