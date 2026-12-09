@@ -27,10 +27,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+<<<<<<< HEAD
         <activity
             android:name=".PerfilActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+=======
+>>>>>>> parent of 110e12d (Merge branch 'feat/ana' into Develop)
     </application>
 
 </manifest>
