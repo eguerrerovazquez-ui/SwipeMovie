@@ -22,13 +22,16 @@ class detalles_pelicula : AppCompatActivity() {
         enableEdgeToEdge()
         binding = ActivityDetallesPeliculaBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.btnVolver.setOnClickListener {
+            finish()
+        }
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 
-        val idPelicula = intent.getIntExtra("id", 1137888)
+        val idPelicula = intent.getIntExtra("id", 299534)
 
         lifecycleScope.launch {
             try {
