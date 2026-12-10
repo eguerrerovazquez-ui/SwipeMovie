@@ -40,10 +40,6 @@ class DescubrirActivity : AppCompatActivity() {
         // Muestro la Pelicula revisado
         mostrarPelicula()
 
-        // Boton de me gusta
-        binding.btnMeGusta.setOnClickListener {
-            meGusta()
-        }
 
         // Boton para pasar de pelicula
         binding.btnDescartar.setOnClickListener {
@@ -101,8 +97,8 @@ class DescubrirActivity : AppCompatActivity() {
 
     // Muestro la pelicula actual
     fun mostrarPelicula() {
-        binding.tvTitulo.text = peliculas[posicion].titulo
-        binding.tvDatos.text = peliculas[posicion].datos
+        binding.tvTitulo.text = Pelicula[posicion].titulo
+        binding.tvDatos.text = Pelicula[posicion].datos
         binding.tvLikes.text = "♥ $likes Me gusta"
     }
 
@@ -110,27 +106,21 @@ class DescubrirActivity : AppCompatActivity() {
     fun siguientePelicula() {
         posicion++
 
-        if (posicion == peliculas.size) {
+        if (posicion == Pelicula.size) {
             posicion = 0
         }
 
         mostrarPelicula()
     }
 
-    // Sumo un me gusta y cambio de pelicula
-    fun meGusta() {
-        likes++
-        siguientePelicula()
-    }
-
     // Abro el detalle de la pelicula actual
     fun abrirDetallePelicula() {
-        abrirDetalle.launch(DetalleActivity.newIntent(this, peliculas[posicion].id))
+        abrirDetalle.launch(DetalleActivity.newIntent(this, Pelicula[posicion].id))
     }
 
     // Guardo el voto que llega del detalle y avanzo
     fun registrarVoto(id: Int, meGusta: Boolean) {
-        if (id != peliculas[posicion].id) return
+        if (id != Pelicula[posicion].id) return
 
         if (meGusta) {
             meGusta()
