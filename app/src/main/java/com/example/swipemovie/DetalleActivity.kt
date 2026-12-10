@@ -2,9 +2,6 @@ package com.example.swipemovie
 
 import android.os.Bundle
 import android.util.Log
-import android.view.View
-import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -14,8 +11,19 @@ import com.bumptech.glide.Glide
 import kotlinx.coroutines.launch
 import com.example.swipemovie.databinding.ActivityDetallesPeliculaBinding
 import com.example.swipemovie.databinding.ObjetoActorBinding
+import android.content.Context
+import android.content.Intent
 
-class detalles_pelicula : AppCompatActivity() {
+class DetalleActivity : AppCompatActivity() {
+    companion object {
+        private const val EXTRA_PELICULA_ID = "pelicula_id"
+
+        fun newIntent(context: Context, idPelicula: Int): Intent {
+            return Intent(context, DetalleActivity::class.java)
+                .putExtra(EXTRA_PELICULA_ID, idPelicula)
+        }
+    }
+
     private lateinit var binding: ActivityDetallesPeliculaBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,7 +39,8 @@ class detalles_pelicula : AppCompatActivity() {
             insets
         }
 
-        val idPelicula = intent.getIntExtra("id", 299534)
+        val idPelicula = intent.getIntExtra(EXTRA_PELICULA_ID, -1)
+        if (idPelicula == -1) { finish(); return }   // sin id no hay nada que mostrar
 
         lifecycleScope.launch {
             try {
@@ -47,11 +56,11 @@ class detalles_pelicula : AppCompatActivity() {
                 val duracion = pelicula.runtime?.takeIf { it > 0 }?.let { "${it / 60} h ${it % 60} min" }
                 binding.txtInfo.text = listOfNotNull(anio, duracion).joinToString(" · ")
 
-                Glide.with(this@detalles_pelicula)
+                Glide.with(this@DetalleActivity)
                     .load("https://image.tmdb.org/t/p/w1280${pelicula.backdropPath}")
                     .into(binding.imgFondo)
 
-                Glide.with(this@detalles_pelicula)
+                Glide.with(this@DetalleActivity)
                     .load("https://image.tmdb.org/t/p/w500${pelicula.posterPath}")
                     .into(binding.imgPoster)
 
@@ -63,7 +72,7 @@ class detalles_pelicula : AppCompatActivity() {
                     item.txtNombreActor.text = actor.name
                     item.txtPersonaje.text = actor.character
 
-                    Glide.with(this@detalles_pelicula)
+                    Glide.with(this@DetalleActivity)
                         .load("https://image.tmdb.org/t/p/w185${actor.fotoPath}")
                         .into(item.imgActor)
 
