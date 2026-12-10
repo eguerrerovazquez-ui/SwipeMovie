@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.swipemovie.databinding.InicioLayoutBinding
+import com.example.swipemovie.modelos.Sesion
 
 class InicioActivity : AppCompatActivity() {
 

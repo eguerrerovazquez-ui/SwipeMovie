@@ -3,7 +3,9 @@ package com.example.swipemovie
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 import com.example.swipemovie.databinding.ItemCardBinding
+import com.example.swipemovie.modelos.Generos
 
 class PeliculaAdapter(private val peliculas: List<Pelicula>) :
     RecyclerView.Adapter<PeliculaAdapter.ViewHolder>() {

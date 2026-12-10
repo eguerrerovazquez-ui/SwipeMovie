@@ -1,8 +1,10 @@
 package com.example.swipemovie
 
 import android.Manifest
+import android.R
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -11,6 +13,7 @@ import android.widget.CheckBox
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresPermission
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -18,6 +21,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.swipemovie.databinding.ActivitySalaBinding
+import com.example.swipemovie.modelos.Sesion
 
 class SalaActivity : AppCompatActivity() {
 
@@ -187,14 +191,11 @@ class SalaActivity : AppCompatActivity() {
                 // depositamos los géneros en SalaRepository: Descubrir los lee de ahí
                 SalaRepository.guardarGeneros(generosSeleccionados)
 
-                // cuando DescubrirActivity esté en develop, cambiar el Toast por estas dos líneas:
-                // temporizador?.cancel()
-                // startActivity(Intent(this, DescubrirActivity::class.java))
-                Toast.makeText(
-                    this,
-                    "Géneros guardados: ${SalaRepository.generosVotados}",
-                    Toast.LENGTH_SHORT
-                ).show()
+                // paramos la cuenta atrás: ya se ha terminado de votar
+                temporizador?.cancel()
+
+                // abrimos el swipe (sin extras: los datos están en Sesion y SalaRepository)
+                startActivity(Intent(this, DescubrirActivity::class.java))
             }
         }
     }
@@ -275,6 +276,7 @@ class SalaActivity : AppCompatActivity() {
     }
 
     // notificación: avisa de que se acaba el tiempo
+    @RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
     private fun enviarAvisoTiempo() {
 
         // si no tenemos permiso, no enviamos nada
@@ -286,7 +288,7 @@ class SalaActivity : AppCompatActivity() {
         }
 
         val aviso = NotificationCompat.Builder(this, CANAL_VOTACION)
-            .setSmallIcon(android.R.drawable.ic_popup_reminder)
+            .setSmallIcon(R.drawable.ic_popup_reminder)
             .setContentTitle("¡Se acaba el tiempo!")
             .setContentText("Quedan $SEGUNDOS_AVISO segundos para elegir los géneros")
             .setPriority(NotificationCompat.PRIORITY_HIGH)

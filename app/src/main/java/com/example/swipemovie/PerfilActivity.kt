@@ -8,6 +8,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.swipemovie.databinding.ActivityPerfilBinding
+import com.example.swipemovie.modelos.Generos
+import com.example.swipemovie.modelos.Sesion
 import com.google.android.material.chip.Chip
 
 class PerfilActivity : AppCompatActivity() {
