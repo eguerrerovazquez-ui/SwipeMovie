@@ -36,14 +36,6 @@
             android:layout_height="1dp"
             android:layout_weight="1" />
 
-        <!-- Muestro las peliculas que me gustan -->
-        <TextView
-            android:id="@+id/tvLikes"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="@color/me_gusta"
-            android:textStyle="bold" />
-
     </LinearLayout>
 
     <!-- Creo la tarjeta de la pelicula -->
