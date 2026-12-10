@@ -16,5 +16,7 @@ class MainActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        // PRUEBA TEMPORAL: abrir Sala con un código de ejemplo (borrar después)
+        startActivity(SalaActivity.newIntent(this, "482913"))
     }
 }
