@@ -25,6 +25,13 @@ android {
             }
         }
     }
+<<<<<<< HEAD
+=======
+    buildFeatures {
+        buildConfig = true
+        viewBinding = true
+    }
+>>>>>>> feat/david_implementar
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
