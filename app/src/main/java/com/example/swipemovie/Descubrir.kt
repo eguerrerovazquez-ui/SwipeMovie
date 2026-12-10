@@ -20,22 +20,6 @@ class DescubrirActivity : AppCompatActivity() {
         }
     }
 
-    // Clase para guardar las peliculas (id = id de TMDB)
-    data class Pelicula(
-        val id: Int,
-        val titulo: String,
-        val datos: String,
-        val descripcion: String
-    )
-
-    // Lista de peliculas de prueba
-    val peliculas = listOf(
-        Pelicula(157336, "Interstellar", "2014 - Ciencia ficcion", "Un viaje por el espacio"),
-        Pelicula(98, "Gladiator", "2000 - Accion", "Un gladiador lucha por su libertad"),
-        Pelicula(27205, "Origen", "2010 - Ciencia ficcion", "Una historia sobre los sueños"),
-        Pelicula(597, "Titanic", "1997 - Romance", "Una historia de amor en un barco")
-    )
-
     private lateinit var binding: DescubrirLayoutBinding
     private lateinit var codigoSala: String
 
@@ -43,31 +27,17 @@ class DescubrirActivity : AppCompatActivity() {
     var likes = 0
     var inicioX = 0f
 
-    // Recojo el voto que me devuelve la pantalla de detalle
-    private val abrirDetalle = registerForActivityResult(
-        ActivityResultContracts.StartActivityForResult()
-    ) { resultado ->
-        val datos = resultado.data
-        if (resultado.resultCode == RESULT_OK && datos != null) {
-            val id = datos.getIntExtra(DetalleActivity.EXTRA_PELICULA_ID, -1)
-            val meGusta = datos.getBooleanExtra(DetalleActivity.EXTRA_ME_GUSTA, false)
-            registrarVoto(id, meGusta)
-        }
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         // Por si Android cerro la app y la reabre aqui
-        Sesion.cargar(this)
-
         binding = DescubrirLayoutBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Recojo el codigo de sala que me pasan
-        codigoSala = requireNotNull(intent.getStringExtra(EXTRA_CODIGO_SALA))
+        // para coger el codigo de la sala
+        codigoSala = Sesion.codigoSala
 
-        // Muestro la primera pelicula
+        // Muestro la Pelicula revisado
         mostrarPelicula()
 
         // Boton de me gusta
@@ -115,15 +85,6 @@ class DescubrirActivity : AppCompatActivity() {
             true
         }
 
-        // Menu inferior
-        binding.btnSala.setOnClickListener {
-            irA(SalaActivity.newIntent(this, Sesion.codigoSala))
-        }
-
-        binding.btnPerfil.setOnClickListener {
-            irA(PerfilActivity.newIntent(this, Sesion.codigoSala))
-        }
-        // btnDescubrir no hace nada: ya estoy aqui
     }
 
     // Si vuelvo con REORDER_TO_FRONT no pasa por onCreate, asi que repinto aqui
