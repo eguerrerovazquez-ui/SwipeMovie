@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<!-- esta es la pantalla de la sala donde:
+<!-- pantalla de la sala donde:
 - los participantes votan sus generos favoritos-->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
