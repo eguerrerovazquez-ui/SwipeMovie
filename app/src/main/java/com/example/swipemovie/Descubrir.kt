@@ -30,6 +30,8 @@ class DescubrirActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        val ids = SalaRepository.generosVotados
+
         // Por si Android cerro la app y la reabre aqui
         binding = DescubrirLayoutBinding.inflate(layoutInflater)
         setContentView(binding.root)
