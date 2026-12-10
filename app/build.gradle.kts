@@ -36,6 +36,8 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+
+    // Activamos View Binding: genera una clase por cada layout
     buildFeatures {
         viewBinding = true
     }
