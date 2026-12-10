@@ -38,7 +38,8 @@ class InicioActivity : AppCompatActivity() {
                 Sesion.codigoSala = codigo
                 Sesion.apodo = apodo
                 Sesion.guardar(this)
-                startActivity(SalaActivity.newIntent(this, Sesion.codigoSala))
+
+                startActivity(Intent(this, SalaActivity::class.java))
             }
         }
 

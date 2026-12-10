@@ -21,7 +21,7 @@ object Sesion {
         apodo = prefs(context).getString("apodo", "") ?: ""
     }
 
-    fun borrar(context: Context) {   // olvida la sala, no el apodo
+    fun borrarCodigo(context: Context) {
         codigoSala = ""
         prefs(context).edit().remove("codigo_sala").apply()
     }
